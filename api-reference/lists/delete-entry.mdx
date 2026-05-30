@@ -1,0 +1,15 @@
+---
+title: "Delete List Entry"
+description: "Remove an entry — instantly stops gating future verifications."
+api: "DELETE https://identity.contra.id/v1/lists/{uuid}/entries/{entry_uuid}"
+icon: "trash"
+---
+
+```bash
+curl -X DELETE https://identity.contra.id/v1/lists/$UUID/entries/$ENT \
+  -H "x-api-key: $CONTRA_KEY"
+```
+
+## Response · 204
+
+No body. The action is **audited**.

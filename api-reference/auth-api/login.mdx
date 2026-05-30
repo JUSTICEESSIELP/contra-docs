@@ -1,0 +1,39 @@
+---
+title: "Login"
+description: "Re-authenticate an existing account when your access_token expires."
+api: "POST https://auth.contra.id/v1/programmatic/login"
+icon: "right-to-bracket"
+---
+
+You don't need this for verification calls — those use the long-lived `api_key`. You need it to **manage** your account later (rotate keys, create new applications).
+
+## Request
+
+```bash
+curl -X POST https://auth.contra.id/v1/programmatic/login \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email":    "you@yourco.com",
+    "password": "MyStr0ng!Pass"
+  }'
+```
+
+## Response · 200
+
+```json
+{
+  "access_token":  "eyJ…",
+  "refresh_token": "eyJ…",
+  "expires_in":    86400
+}
+```
+
+## Lockout
+
+Progressive lockout protects against brute force:
+
+| Consecutive failures | Lockout |
+|---|---|
+| 5 | 15 minutes |
+| 10 | 1 hour |
+| 20 | 24 hours |

@@ -1,0 +1,39 @@
+---
+title: "Create Application"
+description: "Spin up a new application under your organization — each one gets its own api_key, webhook config, and billing scope."
+api: "POST https://auth.contra.id/v1/organizations/me/{org_id}/applications"
+icon: "plus"
+---
+
+Multi-tenancy lives at the application level. Create one per environment (`dev` / `staging` / `prod`) or per customer.
+
+## Request
+
+```bash
+curl -X POST https://auth.contra.id/v1/organizations/me/$ORG_ID/applications \
+  -H "Authorization: Bearer $ACCESS_TOKEN" -H "Content-Type: application/json" \
+  -d '{
+    "name": "production",
+    "environment": "live"
+  }'
+```
+
+| Body | Type | Required | Description |
+|---|---|---|---|
+| `name` | string | **yes** | Display name. |
+| `environment` | enum | no | `"live"` *(default)* · `"test"`. |
+
+## Response · 201
+
+```json
+{
+  "uuid":        "app_5b9c…",
+  "client_id":   "cli_…",
+  "api_key":     "ctr_…",
+  "name":        "production",
+  "environment": "live",
+  "created_at":  1748566800
+}
+```
+
+Each application is a **clean data + billing boundary** — sessions, workflows, webhooks, and credit usage are scoped to its `api_key`.

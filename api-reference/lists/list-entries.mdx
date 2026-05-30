@@ -1,0 +1,29 @@
+---
+title: "List Entries"
+description: "Paginated entries inside a specific list."
+api: "GET https://identity.contra.id/v1/lists/{uuid}/entries"
+icon: "folder-open"
+---
+
+```bash
+curl "https://identity.contra.id/v1/lists/$UUID/entries?limit=50&offset=0" \
+  -H "x-api-key: $CONTRA_KEY"
+```
+
+## Response · 200
+
+```json
+{
+  "count": 17,
+  "results": [
+    {
+      "uuid":       "ent_a1b2…",
+      "entry_type": "face",
+      "fingerprint":"sha256:abc123…",
+      "reason":     "fraud · chargeback",
+      "added_by":   "compliance@yourco.com",
+      "added_at":   1748566800
+    }
+  ]
+}
+```

@@ -1,0 +1,33 @@
+---
+title: "List Webhook Destinations"
+description: "Return all webhook destinations configured for the current tenant."
+api: "GET https://identity.contra.id/v1/webhook-destinations"
+icon: "list"
+---
+
+## Request
+
+```bash
+curl https://identity.contra.id/v1/webhook-destinations \
+  -H "x-api-key: $CONTRA_KEY"
+```
+
+## Response · 200
+
+```json
+{
+  "destinations": [
+    {
+      "uuid":     "whd_b3f1…",
+      "url":      "https://yourapp.com/contra/webhook",
+      "version":  "v3",
+      "events":   ["session.status_changed", "agent.revoked"],
+      "active":   true,
+      "secret_preview": "whsec_…aB12",
+      "created_at": 1748566800
+    }
+  ]
+}
+```
+
+Multiple destinations are supported — one per environment / per consumer.

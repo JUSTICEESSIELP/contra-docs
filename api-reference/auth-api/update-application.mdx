@@ -1,0 +1,35 @@
+---
+title: "Update Application"
+description: "Rename an application, rotate its key, or update settings."
+api: "PATCH https://auth.contra.id/v1/organizations/me/{org_id}/applications/{app_id}"
+icon: "pen"
+---
+
+## Request
+
+```bash
+curl -X PATCH https://auth.contra.id/v1/organizations/me/$ORG_ID/applications/$APP_ID \
+  -H "Authorization: Bearer $ACCESS_TOKEN" -H "Content-Type: application/json" \
+  -d '{ "name": "production-eu", "rotate_api_key": true }'
+```
+
+| Body | Type | Description |
+|---|---|---|
+| `name` | string | New display name. |
+| `rotate_api_key` | boolean | `true` → generate a new `api_key` (old one immediately invalidated). |
+| `environment` | enum | Move between `"live"` and `"test"`. |
+
+## Response · 200
+
+```json
+{
+  "uuid":        "app_5b9c…",
+  "api_key":     "ctr_NEW_KEY_HERE",
+  "name":        "production-eu",
+  "environment": "live"
+}
+```
+
+<Warning>
+If you rotate the `api_key`, the old one stops working **immediately** — update every deployment before rotating.
+</Warning>

@@ -1,0 +1,33 @@
+---
+title: "Register Account"
+description: "Self-serve developer signup — any email works. Returns immediately, OTP arrives by email."
+api: "POST https://auth.contra.id/v1/programmatic/register"
+icon: "user-plus"
+---
+
+## Request
+
+```bash
+curl -X POST https://auth.contra.id/v1/programmatic/register \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "you@yourco.com",
+    "password": "MyStr0ng!Pass"
+  }'
+```
+
+| Body | Type | Required | Description |
+|---|---|---|---|
+| `email` | string | **yes** | Any email address. |
+| `password` | string | **yes** | Min 8 chars · 1 upper · 1 lower · 1 digit · 1 special. |
+
+## Response · 201
+
+```json
+{
+  "message": "Registration successful — check your email for the OTP.",
+  "email": "you@yourco.com"
+}
+```
+
+Rate-limited at **5 registrations per IP per hour**. The next step is [Verify Email](/api-reference/auth-api/verify-email).

@@ -1,0 +1,20 @@
+---
+title: "Update Webhook Destination"
+description: "Change the URL, version, event subscription, or rotate the signing secret."
+api: "PATCH https://identity.contra.id/v1/webhook-destinations/{uuid}"
+icon: "pen"
+---
+
+```bash
+curl -X PATCH https://identity.contra.id/v1/webhook-destinations/$UUID \
+  -H "x-api-key: $CONTRA_KEY" -H "Content-Type: application/json" \
+  -d '{ "rotate_secret": true }'
+```
+
+| Body | Type | Description |
+|---|---|---|
+| `url` | url | New endpoint. |
+| `version` | enum | `v1` · `v2` · `v3`. |
+| `events` | string[] | New event subscription. |
+| `active` | boolean | Toggle on/off without deleting. |
+| `rotate_secret` | boolean | `true` → new HMAC secret returned (old invalidated immediately). |

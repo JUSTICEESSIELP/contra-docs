@@ -1,0 +1,22 @@
+---
+title: "KYC catalog (free)"
+description: "Country × ID-type matrix for rendering the verification UI."
+api: "GET /kyc/catalog"
+---
+
+Free public directory — no auth, no cost. KV-cached 6 hours.
+
+```bash
+curl https://identity.contra.id/kyc/catalog
+```
+
+```json
+{
+  "byCountry": {
+    "NG": { "doc_verification": ["PASSPORT","DRIVERS_LICENSE","NIN_V2"] },
+    "US": { "doc_verification": ["PASSPORT","DRIVERS_LICENSE"] }
+  }
+}
+```
+
+Use this to build the country → ID-type dropdowns on your verification page so users only ever see valid options.

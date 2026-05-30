@@ -1,0 +1,22 @@
+---
+title: "Generate PDF Report"
+description: "Generate an audit-grade PDF of a session — useful for compliance archives or regulator submission."
+api: "GET https://identity.contra.id/v1/sessions/{session_id}/pdf"
+icon: "file-pdf"
+---
+
+```bash
+curl https://identity.contra.id/v1/sessions/$SID/pdf \
+  -H "x-api-key: $CONTRA_KEY" -o session.pdf
+```
+
+The response is `application/pdf`. The report includes:
+
+- Session metadata + lifecycle timestamps
+- Workflow definition + node results
+- Extracted KYC/AML/PoA fields (redacted unless `?reveal_pii=true` and authorized)
+- ContraToken JWT (header + claims)
+- On-chain anchor proof (tx hash + block)
+- Audit log
+
+Rate-limited at **100 PDFs / minute** per tenant.

@@ -1,0 +1,13 @@
+---
+title: "Get Webhook Destination"
+description: "Inspect one destination by UUID."
+api: "GET https://identity.contra.id/v1/webhook-destinations/{uuid}"
+icon: "magnifying-glass"
+---
+
+```bash
+curl https://identity.contra.id/v1/webhook-destinations/$UUID \
+  -H "x-api-key: $CONTRA_KEY"
+```
+
+Response shape matches [List Webhook Destinations](/api-reference/webhooks/list).

@@ -1,0 +1,198 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Contra Intelligence",
+  "description": "The compliance layer for the agentic economy. ZK-verified human ↔ agent binding, on-chain credentials, regulator disclosure.",
+  "colors": {
+    "primary": "#4F8DFF",
+    "light": "#7AB1FF",
+    "dark": "#050816"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Get Started",
+        "groups": [
+          {
+            "group": "Overview",
+            "icon": "rocket",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "concepts/architecture"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "icon": "brain",
+            "pages": [
+              "concepts/contra-token",
+              "concepts/workflows",
+              "concepts/sessions",
+              "concepts/compliance-levels",
+              "concepts/on-chain-credential"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Integrate / SDKs",
+        "groups": [
+          {
+            "group": "Setup",
+            "icon": "plug",
+            "pages": [
+              "integrate/overview",
+              "integrate/api-keys",
+              "integrate/webhooks",
+              "integrate/sdks"
+            ]
+          },
+          {
+            "group": "Agentic Surface",
+            "icon": "robot",
+            "pages": [
+              "integrate/mcp-server",
+              "integrate/x402",
+              "integrate/a2a"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "icon": "circle-info",
+            "pages": [
+              "api-reference/overview",
+              "api-reference/authentication",
+              "api-reference/errors",
+              "api-reference/management-api-overview"
+            ]
+          },
+          {
+            "group": "Auth API (Programmatic)",
+            "icon": "key",
+            "pages": [
+              "api-reference/auth-api/register-account",
+              "api-reference/auth-api/verify-email",
+              "api-reference/auth-api/login",
+              "api-reference/auth-api/get-credentials",
+              "api-reference/auth-api/create-application",
+              "api-reference/auth-api/update-application"
+            ]
+          },
+          {
+            "group": "User and Business Verifications",
+            "icon": "timer",
+            "pages": [
+              "api-reference/sessions/overview",
+              "api-reference/sessions/create",
+              "api-reference/sessions/get",
+              "api-reference/sessions/get-decision",
+              "api-reference/sessions/list",
+              "api-reference/sessions/update-status",
+              "api-reference/sessions/update-data",
+              "api-reference/sessions/delete",
+              "api-reference/sessions/generate-pdf",
+              "api-reference/sessions/share",
+              "api-reference/sessions/import-shared"
+            ]
+          },
+          {
+            "group": "Workflows",
+            "icon": "diagram-project",
+            "pages": [
+              "api-reference/workflows/overview",
+              "api-reference/workflows/list",
+              "api-reference/workflows/create",
+              "api-reference/workflows/feature-configs",
+              "api-reference/workflows/get",
+              "api-reference/workflows/update",
+              "api-reference/workflows/delete"
+            ]
+          },
+          {
+            "group": "Lists",
+            "icon": "rectangle-list",
+            "pages": [
+              "api-reference/lists/overview",
+              "api-reference/lists/list-lists",
+              "api-reference/lists/list-entries",
+              "api-reference/lists/create-entry",
+              "api-reference/lists/delete-entry",
+              "api-reference/lists/upload-face"
+            ]
+          },
+          {
+            "group": "Compliance Lookup",
+            "icon": "shield-check",
+            "pages": [
+              "api-reference/compliance/check"
+            ]
+          },
+          {
+            "group": "Identity & Documents",
+            "icon": "id-card",
+            "pages": [
+              "api-reference/identity/id-verification",
+              "api-reference/identity/proof-of-address",
+              "api-reference/identity/aml-screening",
+              "api-reference/identity/face-match"
+            ]
+          },
+          {
+            "group": "KYC Catalog",
+            "icon": "list",
+            "pages": [
+              "api-reference/kyc/catalog"
+            ]
+          },
+          {
+            "group": "Webhook Destinations",
+            "icon": "link",
+            "pages": [
+              "api-reference/webhooks/list",
+              "api-reference/webhooks/create",
+              "api-reference/webhooks/get",
+              "api-reference/webhooks/update",
+              "api-reference/webhooks/delete"
+            ]
+          },
+          {
+            "group": "Billing",
+            "icon": "credit-card",
+            "pages": [
+              "api-reference/billing/balance",
+              "api-reference/billing/top-up"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Changelog",
+        "pages": ["changelog"]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      { "label": "Dashboard", "href": "https://contra-pitch.pages.dev/dashboard/" },
+      { "label": "Pitch", "href": "https://contra-pitch.pages.dev/" }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get API Key",
+      "href": "https://contra.id/signup"
+    }
+  },
+  "footer": {
+    "socials": {
+      "x": "https://x.com/contra_id",
+      "github": "https://github.com/contra-intelligence"
+    }
+  }
+}

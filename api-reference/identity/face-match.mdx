@@ -1,0 +1,30 @@
+---
+title: "Face Match"
+description: "Compare two faces and return a similarity score 0–100."
+api: "POST https://identity.contra.id/v1/face-match"
+icon: "face-viewfinder"
+---
+
+## Request
+
+```bash
+curl -X POST https://identity.contra.id/v1/face-match \
+  -H "x-api-key: $CONTRA_KEY" -H "Content-Type: application/json" \
+  -d '{
+    "image_a": "data:image/jpeg;base64,/9j/4AAQ…",
+    "image_b": "data:image/jpeg;base64,/9j/4AAQ…"
+  }'
+```
+
+## Response · 200
+
+```json
+{
+  "match_id": "match_aafb…",
+  "score":    97.3,
+  "decision": "match",
+  "threshold": 70
+}
+```
+
+Combine with [ID Verification](/api-reference/identity/id-verification) for selfie-to-document binding.

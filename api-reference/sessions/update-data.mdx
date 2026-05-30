@@ -1,0 +1,38 @@
+---
+title: "Update Session Data"
+description: "Patch extracted KYC or Proof-of-Address data on a session — corrections, manual overrides, redactions."
+api: "PATCH https://identity.contra.id/v1/sessions/{session_id}/data"
+icon: "pen-to-square"
+---
+
+Use this when an OCR field is wrong, a name needs normalisation, or a compliance officer is correcting transcribed data.
+
+## Request
+
+```bash
+curl -X PATCH https://identity.contra.id/v1/sessions/$SID/data \
+  -H "x-api-key: $CONTRA_KEY" -H "Content-Type: application/json" \
+  -d '{
+    "first_name":     "Mikayla",
+    "last_name":      "Halvorson",
+    "date_of_birth":  "1966-10-02",
+    "country":        "GB",
+    "document_number":"AB123456"
+  }'
+```
+
+All fields are optional; send only what changes.
+
+## Response · 200
+
+```json
+{
+  "session_id": "sess_b3f1c2a4",
+  "data_updated": true,
+  "audit_entry":  "rev_a8f2…"
+}
+```
+
+<Warning>
+Updating session data is **audited and on-chain anchored** in the next hourly batch. The original Smile/Didit-extracted values are preserved alongside the override.
+</Warning>

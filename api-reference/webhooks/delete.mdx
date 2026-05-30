@@ -1,0 +1,15 @@
+---
+title: "Delete Webhook Destination"
+description: "Remove a destination. Cannot be undone."
+api: "DELETE https://identity.contra.id/v1/webhook-destinations/{uuid}"
+icon: "trash"
+---
+
+```bash
+curl -X DELETE https://identity.contra.id/v1/webhook-destinations/$UUID \
+  -H "x-api-key: $CONTRA_KEY"
+```
+
+## Response · 204
+
+No body. To disable temporarily without deleting, use [Update](/api-reference/webhooks/update) with `{"active": false}`.

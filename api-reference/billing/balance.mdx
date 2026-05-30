@@ -1,0 +1,28 @@
+---
+title: "Get Credit Balance"
+description: "Read the current credit balance + auto-refill configuration for the calling tenant."
+api: "GET https://identity.contra.id/v1/billing/balance"
+icon: "wallet"
+---
+
+## Request
+
+```bash
+curl https://identity.contra.id/v1/billing/balance \
+  -H "x-api-key: $CONTRA_KEY"
+```
+
+## Response · 200
+
+```json
+{
+  "balance":               "142.5000",
+  "currency":              "USD",
+  "auto_refill_enabled":   true,
+  "auto_refill_amount":    "100.00",
+  "auto_refill_threshold": "10.00",
+  "estimated_runway_days": 38
+}
+```
+
+Verifications cost ~$0.05–$0.50 depending on the workflow. See pricing in the [Get Started](/quickstart) guide.

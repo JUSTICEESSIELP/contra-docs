@@ -1,0 +1,21 @@
+---
+title: "API · Overview"
+description: "Base URL · auth · idempotency · errors · rate limits."
+---
+
+<Note>API reference for Contra Intelligence v1. See the [API overview](/api-reference/overview) for shared concepts (auth, errors, idempotency).</Note>
+
+
+
+## Authentication
+
+Send your API key in the `x-api-key` header on every request.
+
+```bash
+curl https://identity.contra.id/v1/... \
+  -H "x-api-key: $CONTRA_KEY"
+```
+
+## Need help?
+
+- [Quickstart](/quickstart) · [Concepts](/concepts/architecture) · [SDKs](/integrate/sdks)

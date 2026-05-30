@@ -1,0 +1,44 @@
+---
+title: "Verify Email"
+description: "Submit the OTP from your inbox. Returns access_token, refresh_token, and your first application's api_key."
+api: "POST https://auth.contra.id/v1/programmatic/verify-email"
+icon: "envelope-circle-check"
+---
+
+The moment you receive your first `api_key`.
+
+## Request
+
+```bash
+curl -X POST https://auth.contra.id/v1/programmatic/verify-email \
+  -H "Content-Type: application/json" \
+  -d '{
+    "email": "you@yourco.com",
+    "code":  "A3K9F2"
+  }'
+```
+
+## Response · 200
+
+```json
+{
+  "access_token":  "eyJ…",
+  "refresh_token": "eyJ…",
+  "expires_in":    86400,
+  "organization": { "uuid": "…", "name": "Your Co" },
+  "application":  {
+    "uuid":     "app_…",
+    "client_id":"cli_…",
+    "api_key":  "ctr_42LvSyZn5ioLSyBknquXYK"
+  }
+}
+```
+
+`application.api_key` becomes your `x-api-key` for all `/v1/*` calls.
+
+## Next
+
+```bash
+export CONTRA_KEY="ctr_42LvSyZn…"
+curl https://identity.contra.id/v1/workflows -H "x-api-key: $CONTRA_KEY"
+```
