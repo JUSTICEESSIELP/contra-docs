@@ -85,6 +85,15 @@
             ]
           },
           {
+            "group": "Operators",
+            "icon": "shield-check",
+            "pages": [
+              "api-reference/operators/overview",
+              "api-reference/operators/register",
+              "api-reference/operators/stake"
+            ]
+          },
+          {
             "group": "Auth API (Programmatic)",
             "icon": "key",
             "pages": [

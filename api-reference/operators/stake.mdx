@@ -1,0 +1,34 @@
+---
+title: "Stake & Join"
+description: "Put capital at risk and join the validation set."
+api: "POST https://api.usecontra.xyz/operators/{id}/stake"
+icon: "coins"
+---
+
+Staking is the real capital that makes an operator's verdicts trustworthy — it's what gets slashed if the operator is dishonest. Contra submits the on-chain calls and pays gas.
+
+## Stake
+
+```bash
+curl -X POST https://api.usecontra.xyz/operators/op-1/stake \
+  -H "x-api-key: $CONTRA_KEY" -H "Content-Type: application/json" \
+  -d '{ "strategy": "0xStrategy", "amount": "100000000000000000000" }'
+```
+
+```json
+{ "id": "op-1", "status": "staked", "stake": [{ "strategy": "0xStrategy", "amount": "100000000000000000000" }] }
+```
+
+## Join the validation set
+
+```bash
+curl -X POST https://api.usecontra.xyz/operators/op-1/join \
+  -H "x-api-key: $CONTRA_KEY" -H "Content-Type: application/json" \
+  -d '{ "operatorSetId": 0 }'
+```
+
+```json
+{ "id": "op-1", "status": "active", "operatorSetIds": [0] }
+```
+
+<Info>Self-custodial operators must complete the one-time `appointee` step first, or stake/join return **400** — Contra can't act for an operator that hasn't authorized it. Once active, the operator validates jobs and its stake is at risk if it posts a bad verdict.</Info>

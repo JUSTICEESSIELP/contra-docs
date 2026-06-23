@@ -1,0 +1,33 @@
+---
+title: "Register an Operator"
+description: "Onboard a validator in managed or self-custodial mode."
+api: "POST https://api.usecontra.xyz/operators"
+icon: "plus"
+---
+
+## Request
+
+**Managed** — Contra creates and runs the operator wallet for you:
+
+```bash
+curl -X POST https://api.usecontra.xyz/operators \
+  -H "x-api-key: $CONTRA_KEY" -H "Content-Type: application/json" \
+  -d '{ "id": "op-1", "mode": "managed" }'
+```
+
+**Self-custodial** — bring your own wallet (you'll authorize the relayer once next):
+
+```bash
+curl -X POST https://api.usecontra.xyz/operators \
+  -H "x-api-key: $CONTRA_KEY" -H "Content-Type: application/json" \
+  -d '{ "id": "op-2", "mode": "self-custodial", "wallet": "0xYourOperatorAddress" }'
+```
+
+## Response · 201
+
+```json
+{ "id": "op-1", "mode": "managed", "wallet": "0xManaged…", "stake": [], "operatorSetIds": [], "status": "registered" }
+```
+
+<Tip>Self-custodial only: after registering, make the one-time on-chain authorization, then confirm it:
+`POST /operators/{id}/appointee  { "relayer": "0xContraRelayer" }`. From then on Contra acts for you and pays gas.</Tip>

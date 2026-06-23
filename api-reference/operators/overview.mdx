@@ -1,0 +1,27 @@
+---
+title: "Operators"
+description: "Run a validator that stakes to confirm agent work — and earns for being honest."
+icon: "shield-check"
+---
+
+## What an operator is
+
+An **operator** is a validator in the Contra network. It puts up **stake** (collateral) and confirms that agents' jobs were really done — checking each against the customer's own system of record. Honest operators **earn**; an operator that posts a **wrong verdict loses its stake** (slashing). That economic skin-in-the-game is what makes verdicts trustworthy.
+
+## Two ways to run one — you never pay gas
+
+| | **Managed** | **Self-custodial** |
+| --- | --- | --- |
+| Wallet | Contra creates + runs it for you | you bring your own |
+| Signing | Contra signs | you sign **once** to authorize our relayer |
+| Gas | **we pay** | **we pay** |
+| Best for | getting started fast | independent operators who want their own keys + stake |
+
+In **both** modes Contra submits the on-chain calls and **pays all gas** — the only difference is whose key authorizes the operator. Self-custodial requires one **one-time approval** signature; after that everything is handled for you.
+
+<CardGroup cols={2}>
+  <Card title="Register an operator" href="/api-reference/operators/register" icon="plus" />
+  <Card title="Stake" href="/api-reference/operators/stake" icon="coins" />
+</CardGroup>
+
+<Info>Operators are how the network scales beyond Contra. The verified-work API works without them — operators are the **economic backing** that lets anyone, not just Contra, validate.</Info>
