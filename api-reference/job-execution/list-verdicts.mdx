@@ -1,0 +1,34 @@
+---
+title: "List Verdicts"
+description: "Your agent's verified, tamper-proof track record."
+api: "GET https://api.usecontra.xyz/verdicts"
+icon: "list"
+---
+
+Returns the verdicts for an agent — the data behind its **public profile** and trust score. A record you can show prospects, partners, or auditors.
+
+## Request
+
+```bash
+curl "https://api.usecontra.xyz/verdicts?agentId=7" \
+  -H "x-api-key: $CONTRA_KEY"
+```
+
+## Response · 200
+
+```json
+{
+  "verdicts": [
+    { "agentId": 7, "jobId": "INV-4821", "score": 100, "pass": true, "trustTier": 1 },
+    { "agentId": 7, "jobId": "INV-4822", "score": 100, "pass": true, "trustTier": 1 }
+  ]
+}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `score` | 0–100 result of the job |
+| `pass` | met the rule or not |
+| `trustTier` | how trustworthy the source was (`1`–`3`) |
+
+<Tip>This is what turns "trust my agent" into "verify my agent." Surface it on a per-agent profile so customers and regulators can confirm reliability without taking your word for it.</Tip>

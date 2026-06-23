@@ -74,6 +74,17 @@
             ]
           },
           {
+            "group": "Job Execution Service",
+            "icon": "robot",
+            "pages": [
+              "api-reference/job-execution/overview",
+              "api-reference/job-execution/create-deployment",
+              "api-reference/job-execution/add-source",
+              "api-reference/job-execution/verify-job",
+              "api-reference/job-execution/list-verdicts"
+            ]
+          },
+          {
             "group": "Auth API (Programmatic)",
             "icon": "key",
             "pages": [
@@ -174,14 +185,22 @@
       },
       {
         "tab": "Changelog",
-        "pages": ["changelog"]
+        "pages": [
+          "changelog"
+        ]
       }
     ]
   },
   "navbar": {
     "links": [
-      { "label": "Dashboard", "href": "https://contra-pitch.pages.dev/dashboard/" },
-      { "label": "Pitch", "href": "https://contra-pitch.pages.dev/" }
+      {
+        "label": "Dashboard",
+        "href": "https://contra-pitch.pages.dev/dashboard/"
+      },
+      {
+        "label": "Pitch",
+        "href": "https://contra-pitch.pages.dev/"
+      }
     ],
     "primary": {
       "type": "button",

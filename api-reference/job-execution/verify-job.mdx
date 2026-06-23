@@ -1,0 +1,37 @@
+---
+title: "Verify a Job"
+description: "Check a completed job against its sources and get a tamper-proof verdict."
+api: "POST https://api.usecontra.xyz/jobs/verify"
+icon: "circle-check"
+---
+
+Call this when your agent finishes a job. Contra reads the customer's system(s), applies your rule, and produces a **verdict** that becomes part of your agent's track record. The `jobId` is whatever identifies the work in the source system (an invoice number, an order id, a commit).
+
+## Request
+
+```bash
+curl -X POST https://api.usecontra.xyz/jobs/verify \
+  -H "x-api-key: $CONTRA_KEY" -H "Content-Type: application/json" \
+  -d '{
+    "deploymentId": "tovo-northwind",
+    "jobId":        "INV-4821"
+  }'
+```
+
+## Response · 200
+
+```json
+{
+  "verdict": {
+    "agentId":   7,
+    "jobId":     "INV-4821",
+    "score":     100,
+    "pass":      true,
+    "trustTier": 1
+  }
+}
+```
+
+A verdict carries a **`score`** (0–100), **`pass`**, and the **`trustTier`** of the source it was confirmed against. Once recorded it is **immutable** — it can't be edited or deleted.
+
+<Info>The wrong outcome is caught here too. If the agent's work doesn't match the source — say a payment that doesn't equal the invoice — the verdict comes back **`pass: false`** and is not recorded as a good result.</Info>

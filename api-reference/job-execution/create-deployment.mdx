@@ -1,0 +1,40 @@
+---
+title: "Create a Deployment"
+description: "Register an AI agent working at one of your customers."
+api: "POST https://api.usecontra.xyz/deployments"
+icon: "plus"
+---
+
+A **deployment** ties one of your agents to a customer and site. It holds the **sources of truth** the agent's work is checked against.
+
+## Request
+
+```bash
+curl -X POST https://api.usecontra.xyz/deployments \
+  -H "x-api-key: $CONTRA_KEY" -H "Content-Type: application/json" \
+  -d '{
+    "id":       "tovo-northwind",
+    "agentId":  7,
+    "customer": "Northwind",
+    "site":     "Accounts Payable",
+    "policy":   { "requireAgreement": "1-of-1" },
+    "sources":  []
+  }'
+```
+
+## Response · 201
+
+```json
+{
+  "id": "tovo-northwind",
+  "agentId": 7,
+  "customer": "Northwind",
+  "site": "Accounts Payable",
+  "sources": [],
+  "policy": { "requireAgreement": "1-of-1" }
+}
+```
+
+<Info>Deployments and sources are fully editable — create, update, delete. **Verdicts are append-only:** once a job is verified, its record can never be changed, so a track record can't be rewritten after the fact.</Info>
+
+Next, [add a source of truth](/api-reference/job-execution/add-source) so jobs have something to be checked against.

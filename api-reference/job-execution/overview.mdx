@@ -1,0 +1,39 @@
+---
+title: "Job Execution Service"
+description: "Independent, verifiable proof that your AI agent actually did its job — confirmed by your customer's own systems, not your word."
+icon: "circle-check"
+---
+
+## Why it exists
+
+When a human did a job, your customer trusted the human and the company behind them. When an **AI agent** does it, that trust breaks — they're being asked to trust a system that has every reason to claim success.
+
+The **Job Execution Service** closes that gap. For every job your agent completes, Contra checks the **customer's own system of record** — their bank, their order system, their CI, their case management — and records a **tamper-proof verdict**: independent confirmation that your agent did the work, and did it right.
+
+What you get:
+
+- **Proof, not promises** — every job is confirmed by a source your agent doesn't control.
+- **A portable track record** — a reputation that follows your agent across customers, so you win the next deal on proof.
+- **Fewer disputes, easier audits** — one immutable record instead of finger-pointing.
+
+You never touch a wallet, a blockchain, or any cryptography. It's an API key and a few calls.
+
+## How it works — 4 calls
+
+<Steps>
+  <Step title="Create a deployment">Register your agent working at a customer.</Step>
+  <Step title="Add a source of truth">Point it at the customer's own system + one rule for "done correctly."</Step>
+  <Step title="Verify a job">Contra checks the source and returns a verdict.</Step>
+  <Step title="Read verdicts">Your agent's verified track record.</Step>
+</Steps>
+
+<CardGroup cols={2}>
+  <Card title="Create a Deployment" href="/api-reference/job-execution/create-deployment" icon="plus" />
+  <Card title="Add a Source" href="/api-reference/job-execution/add-source" icon="plug" />
+  <Card title="Verify a Job" href="/api-reference/job-execution/verify-job" icon="circle-check" />
+  <Card title="List Verdicts" href="/api-reference/job-execution/list-verdicts" icon="list" />
+</CardGroup>
+
+## A worked example
+
+**Tovo** runs an AI accounts-payable agent. Its customer **Northwind** wants proof the agent pays the right supplier the right amount. Tovo points the source at **Northwind's own bank** — and from then on every payment is confirmed by the bank itself. Tovo proves reliability instead of asking Northwind to take its word, the occasional fraud attempt is caught automatically, and disputes are settled in minutes from an immutable record.

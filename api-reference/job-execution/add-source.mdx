@@ -1,0 +1,50 @@
+---
+title: "Add a Source of Truth"
+description: "Point a deployment at the customer's own system, plus one rule for 'done correctly.'"
+api: "POST https://api.usecontra.xyz/deployments/{id}/sources"
+icon: "plug"
+---
+
+A **source** is the customer's own system that confirms the work — a bank, an order system, a CI provider, a claims system. Contra reads it and checks your rule. For systems behind a login, the access token you provide is **stored encrypted and never exposed** — and Contra independently confirms the data genuinely came from that system, unaltered.
+
+## Request
+
+```bash
+curl -X POST https://api.usecontra.xyz/deployments/tovo-northwind/sources \
+  -H "x-api-key: $CONTRA_KEY" -H "Content-Type: application/json" \
+  -d '{
+    "source": {
+      "id":       "bank",
+      "domain":   "api.mercury.com",
+      "endpoint": "https://api.mercury.com/transactions/{jobId}",
+      "kind":     "tls",
+      "maxRecv":  4096,
+      "trustTier": 1,
+      "scoringRule": { "extract": "$.status", "predicate": { "op": "==", "value": "settled" } }
+    },
+    "secret": "Bearer sk_live_..."
+  }'
+```
+
+## Response · 201
+
+```json
+{
+  "id": "bank",
+  "domain": "api.mercury.com",
+  "kind": "tls",
+  "trustTier": 1,
+  "scoringRule": { "extract": "$.status", "predicate": { "op": "==", "value": "settled" } }
+}
+```
+
+## The two fields that matter
+
+| Field | What it means |
+| --- | --- |
+| **`trustTier`** | How trustworthy the source is: `1` customer-confirmed · `2` independent authority (bank, exchange, CI provider) · `3` self-reported. Shown on every verdict. |
+| **`scoringRule`** | "Look at this field → check this condition." It's the only thing that defines "done correctly" — declarative, so anyone can re-check it. |
+
+<Tip>Add more than one source and a **cross-source rule** to check things like *"the bank amount equals the invoice amount"* — proving the agent paid the **right** amount, not just that a payment happened.</Tip>
+
+Prefer a screen? The [self-serve source builder](https://contra-dashboards.pages.dev/source-builder) walks through this: enter the endpoint, test it once, choose what to reveal, pick the scored field, save.
